@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #faf6ee;
+  --color-paper-2: #f3ecdd;
+  --color-card: #fffdf8;
+  --color-forest: #1e3a2f;
+  --color-forest-2: #16291f;
+  --color-ink: #141613;
+  --color-stone: #8a938b;
+  --color-clay: #c96f2e;
+  --color-clay-2: #a85a22;
+}
+
+/*
+ * Boska + Amulya arrive via Fontshare CSS (see layout.tsx); Fragment Mono
+ * via next/font. inline: the mono var references a next/font variable set
+ * on <body>, so it must be substituted at the use site, not on :root.
+ */
+@theme inline {
+  --font-display: "Boska", Georgia, "Times New Roman", serif;
+  --font-body: "Amulya", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-fragment-mono), ui-monospace, "SF Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: "Amulya", system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-clay);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Mono eyebrow labels */
+.eyebrow {
+  font-family: var(--font-fragment-mono), ui-monospace, "SF Mono", monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Animated underline for text links */
+.u-link {
+  position: relative;
+}
+.u-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.u-link:hover::after,
+.u-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Marquee */
+
+/* Room card image zoom + CTA slide */
+.room-card {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+.room-card:hover,
+.room-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(30, 58, 47, 0.14);
+}
+.room-card .room-img {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.room-card:hover .room-img,
+.room-card:focus-within .room-img {
+  transform: scale(1.05);
+}
+
+/* Arrow nudge */
+.arrow-nudge {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+a:hover .arrow-nudge,
+button:hover .arrow-nudge {
+  transform: translateX(4px);
+}
+
+/* Journey crossfade */
+.journey-img {
+  transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Journey route-line draw */
+.route-line-path {
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Season tab panel entrance */
+@keyframes kopili-season-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.season-panel {
+  animation: kopili-season-in 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mobile sticky bar show/hide */
+.sticky-bar {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+/* Date inputs inherit theme */
+input[type="date"] {
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+    .room-card,
+  .room-card .room-img,
+  .journey-img,
+  .u-link::after,
+  .arrow-nudge,
+  .sticky-bar,
+  .route-line-path {
+    transition: none;
+  }
+  .route-line-path {
+    stroke-dashoffset: 0 !important;
+  }
+  .season-panel {
+    animation: none;
+  }
+}
